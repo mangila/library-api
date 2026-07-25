@@ -1,0 +1,19 @@
+### Schedule import for file: ol_dump_authors_latest.txt.gz
+GET {{host}}/api/v1/jobrunr/import/AUTHOR
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
+### Schedule import for file: ol_dump_works_latest.txt.gz
+GET {{host}}/api/v1/jobrunr/import/WORK
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
+### Schedule import for file: ol_dump_editions_latest.txt.gz
+GET {{host}}/api/v1/jobrunr/import/EDITION
+Accept: application/json
+Authorization: Bearer {{auth_token}}
+
+### Schedule process for staged entities
+GET {{host}}/api/v1/jobrunr/process/?limit=2048
+Accept: application/json
+Authorization: Bearer {{auth_token}}
