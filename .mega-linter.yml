@@ -1,0 +1,55 @@
+# MegaLinter configuration file
+# More info at https://megalinter.io
+---
+# Configuration documentation: https://megalinter.io/latest/configuration/
+# Linters documentation: https://megalinter.io/latest/descriptors/
+
+# All available variables are described in documentation
+# https://megalinter.io/latest/configuration/#all-available-variables
+APPLY_FIXES: all
+PRINT_ALL_FILES: true
+LOG_FILE: none
+FLAVOR_SUGGESTIONS: false
+SECURITY_SUGGESTIONS: false
+IGNORE_GITIGNORED_FILES: true
+CLEAR_REPORT_FOLDER: true
+
+LOG_LEVEL: DEBUG
+FAIL_IF_MISSING_LINTER_IN_FLAVOR: true
+MARKDOWN_DEFAULT_STYLE: rumdl
+ENABLE_LINTERS:
+  - JAVA_CHECKSTYLE
+  - JAVA_PMD
+  - MARKDOWN_RUMDL
+  - YAML_PRETTIER
+  - YAML_YAMLLINT
+  - KUBERNETES_KUBECONFORM
+  - SQL_SQLFLUFF
+  - DOCKERFILE_HADOLINT
+
+JAVA_CHECKSTYLE_CONFIG_FILE: api/src/main/checkstyle/google-checks.xml
+JAVA_CHECKSTYLE_FILTER_REGEX_INCLUDE: (api/src/main/java)
+JAVA_CHECKSTYLE_FILTER_REGEX_EXCLUDE: (package-info\.java)
+JAVA_PMD_CONFIG_FILE: api/src/main/pmd/ruleset.xml
+JAVA_PMD_FILTER_REGEX_INCLUDE: (api/src/main/java)
+JAVA_PMD_FILTER_REGEX_EXCLUDE: (package-info\.java)
+KUBERNETES_DIRECTORY: k8s
+KUBERNETES_KUBECONFORM_ARGUMENTS:
+  - -strict
+  - -summary
+  - -schema-location
+  - default
+  - -schema-location
+  - "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json"
+DOCKERFILE_HADOLINT_FILE_NAMES_REGEX:
+  - Dockerfile([.-].+)?
+SQL_SQLFLUFF_CONFIG_FILE: api/src/main/sqlfluff/sqlfluff.toml
+
+MARKDOWN_SUMMARY_REPORTER: true
+CONSOLE_REPORTER: false
+GITHUB_COMMENT_REPORTER: false
+REPORTERS_MARKDOWN_TYPE: simple
+GITHUB_STATUS_REPORTER: false
+SARIF_REPORTER: false
+CONFIG_REPORTER: false
+UPDATED_SOURCES_REPORTER: false

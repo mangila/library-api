@@ -1,0 +1,50 @@
+---
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+fail_fast: false
+minimum_pre_commit_version: "4.6.0"
+repos:
+  - repo: local
+    hooks:
+      - id: api-format
+        name: Format API
+        entry: mise //api:format
+        language: system
+        files: ^api/src/main/java
+        require_serial: true
+        pass_filenames: false
+        stages: [pre-commit]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        always_run: true
+        stages: [pre-commit]
+        args: [--enforce-all]
+
+      - id: trailing-whitespace
+        always_run: true
+        stages: [pre-commit]
+
+      - id: end-of-file-fixer
+        always_run: true
+        stages: [pre-commit]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+        always_run: true
+        verbose: true
+        stages: [pre-commit]
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        name: Check commit message for conventional commits format
+        stages: [commit-msg]
+        args: [--strict, --force-scope, feat, chore, docs, test]
