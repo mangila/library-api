@@ -1,0 +1,15 @@
+# IntelliJ
+.idea
+*.ipr
+*.iml
+*.iws
+
+# Visual Studio Code
+.vscode
+.factorypath
+
+# Maven
+target
+
+# Megalinter
+megalinter-reports

@@ -1,0 +1,23 @@
+monorepo_root = true
+
+[settings]
+log_level = "debug"
+
+[monorepo]
+config_roots = ["api", "test", "k8s"]
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tools]
+node = "24.21.0"
+python = "3.15.0"
+minikube = "1.39.0"
+
+[tasks.megalint]
+description = "Megalint with Java flavor"
+run = "podman run --rm -v $(pwd):/tmp/lint:rw ghcr.io/oxsecurity/megalinter-java"
+
+[tasks.commit]
+description = "Add all, amend commit and force push"
+run = "git add . && git commit --amend --no-edit && git push --force-with-lease"
