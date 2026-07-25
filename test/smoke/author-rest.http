@@ -1,0 +1,4 @@
+### GET author by ID
+GET {{host}}/api/v1/authors/{{testId}}
+Accept: application/json
+Authorization: Bearer {{auth_token}}

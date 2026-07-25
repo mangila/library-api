@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.github.mangila.library.author.grpc.generated";
+option java_outer_classname = "AuthorGrpcProto";
+
+package author;
+
+import "google/protobuf/struct.proto";
+
+service AuthorGrpc {
+  rpc FindById (FindByIdRequest) returns (AuthorRpcDto) {}
+}
+
+message FindByIdRequest {
+  string id = 1;
+}
+
+message AuthorRpcDto {
+  string id = 1;
+  google.protobuf.Struct open_library_json = 2;
+  repeated string books = 3;
+  repeated string works = 4;
+}
