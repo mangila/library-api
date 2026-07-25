@@ -1,0 +1,15 @@
+### GET author by ID
+GET {{host}}/api/v1/openlibrary/{{test-author-id}}
+Accept: application/json
+
+### GET edition by ID
+GET {{host}}/api/v1/openlibrary/{{test-edition-id}}
+Accept: application/json
+
+### GET work by ID
+GET {{host}}/api/v1/openlibrary/{{test-work-id}}
+Accept: application/json
+
+### GET search
+GET {{host}}/api/v1/openlibrary?query=tolkien
+Accept: application/json

@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+nameSuffix: -work
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: Job
+    patch: |-
+      - op: add
+        path: /metadata/annotations/argocd.argoproj.io~1sync-wave
+        value: "3"
+
+configMapGenerator:
+  - name: build-bloom-filter-job-config
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - DATASET_TYPE=works

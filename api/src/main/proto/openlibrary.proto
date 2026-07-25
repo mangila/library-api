@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package shared;
+
+import "google/protobuf/struct.proto";
+
+option java_multiple_files = true;
+option java_package = "com.github.mangila.library.grpc.generated.v1";
+option java_outer_classname = "OpenLibraryGrpcProto";
+
+service OpenLibraryGrpc {
+  rpc FindById (FindByIdRequest) returns (OpenLibraryRpcDto) {}
+}
+
+message FindByIdRequest {
+  string id = 1;
+}
+
+message OpenLibraryRpcDto {
+  google.protobuf.Struct json = 1;
+}

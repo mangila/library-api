@@ -1,0 +1,17 @@
+[tasks.dev]
+description = "Start service for local deveopment"
+run = "uv run --env-file .env.default build-bloom-filter"
+
+[tasks.compose]
+description = "Start compose file for local development"
+run = "podman compose -f docker-compose.dev.yml up"
+
+[tasks.minikube]
+description = "Build image and load it to Minikube"
+run = """
+set -euo pipefail
+version=$(yq '.project.version' pyproject.toml)
+podman build -t build-bloom-filter:${version} .
+minikube image load localhost/build-bloom-filter:${version}
+echo "==> Built and loaded build-bloom-filter with version: $version"
+"""

@@ -1,0 +1,10 @@
+### Find author by ID
+POST {{host}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query($id: String!) { findById(id: $id) { data } }",
+  "variables": {
+    "id": "{{test-author-id}}"
+  }
+}

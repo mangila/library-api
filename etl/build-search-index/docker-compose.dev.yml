@@ -1,0 +1,21 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.60.2
+    container_name: meilisearch-devservice-build-search-index
+    restart: unless-stopped
+    env_file:
+      - .env.default
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - dev-network
+
+volumes:
+  meili_data:
+    driver: local
+
+networks:
+  dev-network:
+    driver: bridge

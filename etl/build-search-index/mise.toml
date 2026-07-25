@@ -1,0 +1,17 @@
+[tasks.dev]
+description = "Start service for local deveopment"
+run = "uv run --env-file .env.default build-search-index"
+
+[tasks.compose]
+description = "Start compose file for local development"
+run = "podman compose -f docker-compose.dev.yml up"
+
+[tasks.minikube]
+description = "Build image and load it to Minikube"
+run = """
+set -euo pipefail
+version=$(yq '.project.version' pyproject.toml)
+podman build -t build-search-index:${version} .
+minikube image load localhost/build-search-index:${version}
+echo "==> Built and loaded build-search-index with version: $version"
+"""

@@ -1,0 +1,7 @@
+[tasks.minikube]
+depends = [
+  "//etl/build-bloom-filter:minikube",
+  "//etl/build-search-index:minikube"
+]
+description = "Build all ETL images and load it into Minikube"
+run = "echo 'OK'"

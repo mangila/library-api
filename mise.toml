@@ -1,0 +1,69 @@
+monorepo_root = true
+
+[settings]
+log_level = "debug"
+
+[monorepo]
+config_roots = [
+  "api",
+  "docs",
+  "etl",
+  "etl/build-bloom-filter",
+  "etl/build-search-index",
+  "k8s",
+  "k8s/argocd",
+  "test"
+]
+
+[tools]
+uv = "latest"
+node = "24.21.0"
+graalvm = "25.0.2"
+maven = "3.10.0"
+minikube = "1.39.0"
+k6 = "2.4.0"
+argocd = "3.6.1"
+helm = "4.3.2"
+kustomize = "5.8.3"
+duckdb = "2.0.1"
+go = "1.27.5"
+yq = "4.55.1"
+
+[tasks.venv]
+raw = true
+description = "Create .venv and install from requirements-dev.txt"
+run = "uv venv && uv pip install -r requirements-app.txt"
+
+# https://github.com/kubernetes/minikube/issues/18831
+# echo 8192 | sudo tee /proc/sys/fs/inotify/max_user_instances
+# echo 524288 | sudo tee /proc/sys/fs/inotify/max_user_watches
+# cat /proc/sys/fs/inotify/max_user_instances
+# cat /proc/sys/fs/inotify/max_user_watches
+
+[tasks.minikube]
+description = "start minikube and setup the cluster"
+run = """
+mise tasks -all
+minikube start
+minikube status
+mise run //api:minikube
+mise run //etl:minikube
+mise run //k8s/argocd:bootstrap
+mise run //k8s/argocd:ui
+"""
+
+[tasks.minikube-shutdown]
+description = "stop and delete minikube cluster"
+run = """
+mise tasks -all
+minikube stop
+minikube delete
+"""
+
+[tasks.megalinter]
+description = "Megalint with Java flavor"
+run = "podman run --rm -v $(pwd):/tmp/lint:rw ghcr.io/oxsecurity/megalinter-java"
+
+[tasks.commit]
+description = "Add all, amend commit and force push"
+run = "git add . && git commit --amend -m \"chore(wip): wip\" && git push --force-with-lease"

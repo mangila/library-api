@@ -1,0 +1,60 @@
+services:
+  redis:
+    image: redis:8-alpine
+    container_name: redis-devservice-api
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - dev-network
+    volumes:
+      - ./redis.conf:/redis.conf:ro
+      - redis-data:/data
+    command:
+      - redis-server
+      - /redis.conf
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: redis-insight-devservice-api
+    restart: unless-stopped
+    environment:
+      RI_REDIS_HOST: redis
+      RI_REDIS_PORT: 6379
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis-insight-data:/data
+    networks:
+      - dev-network
+    depends_on:
+      - redis
+  meilisearch:
+    image: getmeili/meilisearch:v1.60.2
+    container_name: meilisearch-devservice-api
+    restart: unless-stopped
+    environment:
+      MEILI_NO_ANALYTICS:
+      MEILI_MASTER_KEY: superdupersecretkey
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - dev-network
+
+volumes:
+  redis-data:
+    driver: local
+  redis-insight-data:
+    driver: local
+  meili_data:
+    driver: local
+
+networks:
+  dev-network:
+    driver: bridge

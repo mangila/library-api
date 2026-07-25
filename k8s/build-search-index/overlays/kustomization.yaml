@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: app
+
+resources:
+  - author
+  - work
+
+secretGenerator:
+  - name: build-search-index-job-secret
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - MEILI_MASTER_KEY=superdupersecretkey
+
+configMapGenerator:
+  - name: build-search-index-job-common
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - MEILI_URL=http://meilisearch.app.svc.cluster.local:7700

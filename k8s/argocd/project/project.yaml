@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: library-api
+  namespace: argocd
+spec:
+  description: Library API
+  sourceRepos:
+    - https://github.com/mangila/library-api.git
+    - https://argoproj.github.io/argo-helm
+    - https://charts.bitnami.com/bitnami
+    - https://meilisearch.github.io/meilisearch-kubernetes
+    - ghcr.io/argoproj/argo-helm
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+    - server: https://kubernetes.default.svc
+      namespace: app
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

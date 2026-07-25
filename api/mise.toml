@@ -1,0 +1,26 @@
+[tasks.format]
+description = "Format pom.xml and Java code"
+run = "mvn spotless:apply"
+
+[tasks.test]
+depends = ["format"]
+description = "Format and test API"
+run = "mvn clean verify"
+
+[tasks.minikube]
+depends = ["test"]
+description = "Build image and load it to Minikube"
+run = """
+set -euo pipefail
+version=$(yq '.project.version' pom.xml)
+podman build -f src/main/docker/Dockerfile.jvm -t localhost/library-api-jvm:${version} .
+minikube image load localhost/library-api-jvm:${version}
+echo "==> Built and loaded library-api version: $version"
+"""
+
+[tasks.k8s-localhost]
+description = "Expose API to localhost"
+run = """
+echo "==> Exposing API to localhost"
+minikube service library-api -n app
+"""

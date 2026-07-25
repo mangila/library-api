@@ -1,0 +1,9 @@
+architecture: standalone
+auth:
+  enabled: false
+commonConfiguration: |
+  loadmodule /opt/bitnami/redis/lib/redis/modules/redisbloom.so
+  save ""
+  appendonly no
+  maxmemory 2048MB
+  maxmemory-policy allkeys-lru

@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: app
+
+resources:
+  - author
+  - edition
+  - work
+
+configMapGenerator:
+  - name: build-bloom-filter-job-common
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - REDIS_URL=redis://redis-app-master.app.svc.cluster.local:6379
