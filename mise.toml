@@ -1,0 +1,32 @@
+monorepo_root = true
+
+[settings]
+log_level = "debug"
+
+[monorepo]
+config_roots = ["api", "docs", "etl", "k8s", "test"]
+
+[tools]
+uv = "latest"
+node = "24.21.0"
+graalvm = "25.0.2"
+maven = "3.10.0"
+minikube = "1.39.0"
+k6 = "2.4.0"
+argocd = "3.6.1"
+helm = "4.3.2"
+kustomize = "5.8.3"
+duckdb = "2.0.1"
+
+[tasks.venv]
+raw = true
+description = "Create .venv and install from requirements-dev.txt"
+run = "uv venv && uv pip install -r requirements-dev.txt"
+
+[tasks.megalinter]
+description = "Megalint with Java flavor"
+run = "podman run --rm -v $(pwd):/tmp/lint:rw ghcr.io/oxsecurity/megalinter-java"
+
+[tasks.commit]
+description = "Add all, amend commit and force push"
+run = "git add . && git commit --amend -m \"chore(wip): wip\" && git push --force-with-lease"

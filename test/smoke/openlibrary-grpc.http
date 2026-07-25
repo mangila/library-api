@@ -1,0 +1,23 @@
+### Find author by ID
+GRPC {{grpc-host}}/shared.OpenLibraryGrpc/FindById
+Content-Type: application/json
+
+{
+  "id": "{{test-author-id}}"
+}
+
+### Find edition by ID
+GRPC {{grpc-host}}/shared.OpenLibraryGrpc/FindById
+Content-Type: application/json
+
+{
+  "id": "{{test-edition-id}}"
+}
+
+### Find work by ID
+GRPC {{grpc-host}}/shared.OpenLibraryGrpc/FindById
+Content-Type: application/json
+
+{
+  "id": "{{test-work-id}}"
+}
