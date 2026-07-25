@@ -1,0 +1,5 @@
+[tasks.dockerfile]
+env = {
+    VERSION = "0.1.0"
+}
+run = "podman build -t build-bloom-filter:${VERSION} ./build-bloom-filter"

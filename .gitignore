@@ -1,0 +1,44 @@
+# IntelliJ
+.idea
+*.ipr
+*.iml
+*.iws
+
+# Visual Studio Code
+.vscode
+.factorypath
+
+# Maven
+target
+
+# Megalinter
+megalinter-reports
+
+# Vale
+.vale/styles/*
+!.vale/styles/config/
+
+# Node
+node_modules
+
+# VitePress build output and dev server cache
+*/.vitepress/dist
+*/.vitepress/cache
+
+# Logs & local environment files
+*.log
+.env
+.env.*
+!.env.local
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+
+# local
+*.gz
+*.tmp
+*.db
+*.pem
+!test-privateKey.pem
+!test-publicKey.pem

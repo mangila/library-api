@@ -1,0 +1,24 @@
+[tasks.format]
+description = "Format pom.xml and Java code"
+run = "mvn spotless:apply"
+
+[tasks.test]
+depends = ["format"]
+description = "Format and test API"
+run = "mvn clean verify"
+
+[tasks.duckdb]
+description = "run duckdb query"
+run = """
+duckdb -c "
+
+SELECT file_name, row_group_id, row_group_num_rows FROM  parquet_metadata('hf://datasets/mangila/openlibrary-dumps/parquet/editions/shard_id=18/partial_0.parquet');
+
+EXPLAIN
+ANALYZE
+SELECT *
+      FROM read_parquet('hf://datasets/mangila/openlibrary-dumps/parquet/editions/**/*.parquet', hive_partitioning = true)
+      WHERE shard_id = hash('/books/OL10002178M') % 32
+      AND key = '/books/OL10002178M';
+"
+"""
