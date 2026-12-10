@@ -11,10 +11,7 @@ import org.hibernate.type.SqlTypes;
 @Table(name = "author")
 public class AuthorEntity {
 
-  @Id private UUID id;
-
-  @Column(name = "open_library_key", nullable = false)
-  private String openLibraryKey;
+  @Id private String id;
 
   @Column(name = "books")
   @JdbcTypeCode(SqlTypes.JSON_ARRAY)
@@ -44,16 +41,12 @@ public class AuthorEntity {
     return createdAt;
   }
 
-  public UUID getId() {
+  public String getId() {
     return id;
   }
 
   public Map<String, Object> getOpenLibraryJson() {
     return openLibraryJson;
-  }
-
-  public String getOpenLibraryKey() {
-    return openLibraryKey;
   }
 
   public List<String> getWorks() {
@@ -68,16 +61,12 @@ public class AuthorEntity {
     this.createdAt = createdAt;
   }
 
-  public void setId(UUID id) {
+  public void setId(String id) {
     this.id = id;
   }
 
   public void setOpenLibraryJson(Map<String, Object> originalJson) {
     this.openLibraryJson = originalJson;
-  }
-
-  public void setOpenLibraryKey(String openLibraryKey) {
-    this.openLibraryKey = openLibraryKey;
   }
 
   public void setWorks(List<String> works) {

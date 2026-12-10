@@ -19,7 +19,7 @@ public class AuthorToolResource {
   @Authenticated
   @RunOnVirtualThread
   public AuthorMcpDto findById(
-      @ToolArg(description = "UUID of the author's primary key") String id) {
+      @ToolArg(description = "Openlibrary id of the author's primary key") String id) {
     return authorMcpService.findByIdOrThrow(id);
   }
 }

@@ -1,16 +1,14 @@
 package com.github.mangila.library.staging;
 
 import com.github.mangila.library.integration.huggingface.SplitType;
-import com.github.mangila.library.integration.openlibrary.OpenLibraryType;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.io.InputStream;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
-import org.jetbrains.annotations.NotNull;
 
 @ApplicationScoped
 @Valid public class StagingService {
@@ -23,15 +21,18 @@ import org.jetbrains.annotations.NotNull;
     this.stagingRouter = stagingRouter;
   }
 
-  public long copyToPostgres(
-      @NotNull InputStream stream,
-      @Positive long contentLength,
-      @NotNull Consumer<Long> progressCallback) {
-    return stagingDataService.copyToPostgres(stream, contentLength, progressCallback);
+  @Transactional(Transactional.TxType.MANDATORY)
+  public List<StagingEntity> claimStagedBatch(SplitType split, int limit) {
+    return stagingDataService.claimStagedBatch(split, limit);
   }
 
-  public Object createNew(StagingEntity stagingEntity, OpenLibraryType openLibraryType) {
-    return stagingRouter.createNew(stagingEntity, openLibraryType);
+  public long copyToPostgres(@NotNull InputStream stream) {
+    return stagingDataService.copyToPostgres(stream);
+  }
+
+  @Transactional
+  public Object createNew(@NotNull StagingEntity stagingEntity, @NotNull SplitType split) {
+    return stagingRouter.createNew(stagingEntity, split);
   }
 
   @Transactional
@@ -39,19 +40,18 @@ import org.jetbrains.annotations.NotNull;
     return stagingDataService.deleteAllByProcessed(processed);
   }
 
+  @Transactional(Transactional.TxType.MANDATORY)
+  public void markAsProcessed(@NotEmpty List<String> ids) {
+    stagingDataService.markAsProcessed(ids);
+  }
+
   @Transactional
-  public int saveAll(List<?> batch, SplitType splitType) {
+  public int saveAll(@NotEmpty List<?> batch, @NotNull SplitType splitType) {
     return stagingRouter.saveAll(batch, splitType);
   }
 
   @Transactional(Transactional.TxType.MANDATORY)
-  public Stream<StagingEntity> streamProcessedAndType(
-      boolean processed, OpenLibraryType openLibraryType) {
-    return stagingDataService.streamProcessedAndType(processed, openLibraryType);
-  }
-
-  @Transactional(Transactional.TxType.MANDATORY)
-  public void updateProcessedWhereIdIn(boolean processed, List<String> ids) {
-    stagingDataService.updateProcessedWhereIdIn(processed, ids);
+  public Stream<StagingEntity> streamProcessedAndType(boolean processed, @NotNull SplitType split) {
+    return stagingDataService.streamProcessedAndType(processed, split);
   }
 }

@@ -6,7 +6,6 @@ import com.github.mangila.library.author.shared.AuthorMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @ApplicationScoped
 public class AuthorService {
@@ -19,7 +18,7 @@ public class AuthorService {
     this.authorMapper = authorMapper;
   }
 
-  public Optional<Author> findByIdOptional(UUID id) {
+  public Optional<Author> findByIdOptional(String id) {
     return authorRepository.findByIdOptional(id).map(authorMapper::toDomain);
   }
 

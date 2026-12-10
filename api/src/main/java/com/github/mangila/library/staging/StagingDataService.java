@@ -1,10 +1,10 @@
 package com.github.mangila.library.staging;
 
-import com.github.mangila.library.integration.openlibrary.OpenLibraryType;
+import com.github.mangila.library.integration.huggingface.SplitType;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.LockModeType;
 import java.io.*;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 @ApplicationScoped
@@ -16,23 +16,30 @@ public class StagingDataService {
     this.stagingRepository = stagingRepository;
   }
 
-  public long copyToPostgres(
-      InputStream stream, long contentLength, Consumer<Long> progressCallback) {
-    return stagingRepository.copyToPostgres(stream, contentLength, progressCallback);
+  public List<StagingEntity> claimStagedBatch(SplitType split, int limit) {
+    return stagingRepository
+        .find("processed = ?1 and type = ?2 order by id", false, split.getType())
+        .withLock(LockModeType.PESSIMISTIC_WRITE)
+        .withHint("jakarta.persistence.lock.timeout", -2)
+        .range(0, limit - 1)
+        .list();
+  }
+
+  public long copyToPostgres(InputStream stream) {
+    return stagingRepository.copyToPostgres(stream);
   }
 
   public long deleteAllByProcessed(boolean processed) {
     return stagingRepository.delete("processed = ?1", processed);
   }
 
-  public Stream<StagingEntity> streamProcessedAndType(
-      boolean processed, OpenLibraryType openLibraryType) {
-    return stagingRepository
-        .find("processed = ?1 and type = ?2", processed, openLibraryType.getType())
-        .stream();
+  public void markAsProcessed(List<String> ids) {
+    stagingRepository.update("processed = true WHERE id IN (?1)", ids);
   }
 
-  public void updateProcessedWhereIdIn(boolean processed, List<String> ids) {
-    stagingRepository.update("processed = ?1 WHERE id IN (?2)", processed, ids);
+  public Stream<StagingEntity> streamProcessedAndType(boolean processed, SplitType split) {
+    return stagingRepository
+        .find("processed = ?1 and type = ?2", processed, split.getType())
+        .stream();
   }
 }

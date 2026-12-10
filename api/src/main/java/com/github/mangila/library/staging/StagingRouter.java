@@ -3,7 +3,7 @@ package com.github.mangila.library.staging;
 import com.github.mangila.library.author.application.Author;
 import com.github.mangila.library.author.application.AuthorService;
 import com.github.mangila.library.author.application.provider.AuthorProvider;
-import com.github.mangila.library.integration.openlibrary.OpenLibraryType;
+import com.github.mangila.library.integration.huggingface.SplitType;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.List;
 
@@ -18,8 +18,8 @@ public class StagingRouter {
     this.authorService = authorService;
   }
 
-  public Object createNew(StagingEntity stagingEntity, OpenLibraryType openLibraryType) {
-    return switch (openLibraryType) {
+  public Object createNew(StagingEntity stagingEntity, SplitType split) {
+    return switch (split) {
       case AUTHOR -> authorProvider.get(stagingEntity);
       case EDITION -> throw new UnsupportedOperationException("Edition not supported");
       case WORK -> throw new UnsupportedOperationException("Work not supported");
@@ -27,8 +27,8 @@ public class StagingRouter {
   }
 
   @SuppressWarnings("unchecked")
-  public int saveAll(List<?> batch, OpenLibraryType openLibraryType) {
-    switch (openLibraryType) {
+  public int saveAll(List<?> batch, SplitType split) {
+    switch (split) {
       case AUTHOR -> authorService.saveAll((List<Author>) batch);
       case EDITION -> throw new UnsupportedOperationException("Edition not supported");
       case WORK -> throw new UnsupportedOperationException("Work not supported");

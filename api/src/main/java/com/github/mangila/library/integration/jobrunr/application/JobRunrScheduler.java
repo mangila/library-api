@@ -3,12 +3,10 @@ package com.github.mangila.library.integration.jobrunr.application;
 import static org.jobrunr.scheduling.JobBuilder.aJob;
 import static org.jobrunr.scheduling.RecurringJobBuilder.*;
 
-import com.github.mangila.library.config.DatasetConfig;
 import com.github.mangila.library.integration.huggingface.SplitType;
 import com.github.mangila.library.integration.jobrunr.job.DatasetImportJobRequest;
-import com.github.mangila.library.integration.jobrunr.job.StagingDeleteJobRequest;
 import com.github.mangila.library.integration.jobrunr.job.DatasetProcessJobRequest;
-import com.github.mangila.library.integration.openlibrary.OpenLibraryType;
+import com.github.mangila.library.integration.jobrunr.job.StagingDeleteJobRequest;
 import io.quarkus.logging.Log;
 import io.quarkus.runtime.StartupEvent;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -21,12 +19,9 @@ import org.jobrunr.scheduling.cron.Cron;
 public class JobRunrScheduler {
 
   private final JobRequestScheduler jobRequestScheduler;
-  private final DatasetConfig datasetConfig;
 
-  public JobRunrScheduler(
-      JobRequestScheduler jobRequestScheduler, DatasetConfig datasetConfig) {
+  public JobRunrScheduler(JobRequestScheduler jobRequestScheduler) {
     this.jobRequestScheduler = jobRequestScheduler;
-    this.datasetConfig = datasetConfig;
   }
 
   public void onApplicationStart(@Observes StartupEvent event) {
@@ -40,23 +35,23 @@ public class JobRunrScheduler {
   }
 
   public JobId scheduleDatasetImport(SplitType split) {
-    final FilePath filePath = getFilePath(openLibraryType);
-    Log.infof("Scheduling file import: %s", filePath);
+    final String fileName = split.getFileName();
+    Log.infof("Scheduling dataset import: %s", fileName);
     return jobRequestScheduler.create(
         aJob()
-            .withName("Import: %s".formatted(openLibraryType.getFileName()))
+            .withName("Import Dataset: %s".formatted(fileName))
             .withAmountOfRetries(3)
             .withLabels(DatasetImportJobRequest.LABELS)
-            .withJobRequest(new DatasetImportJobRequest(filePath)));
+            .withJobRequest(new DatasetImportJobRequest(split)));
   }
 
-  public JobId scheduleStagingProcessing(OpenLibraryType openLibraryType, int limit) {
-    Log.infof("Scheduling file processing: %s", openLibraryType);
+  public JobId scheduleDatasetProcess(SplitType split, int limit) {
+    Log.infof("Scheduling file processing: %s", split);
     return jobRequestScheduler.create(
         aJob()
-            .withName("Staging Process: %s".formatted(openLibraryType))
+            .withName("Dataset Process: %s".formatted(split))
             .withAmountOfRetries(10)
             .withLabels(DatasetProcessJobRequest.LABELS)
-            .withJobRequest(new DatasetProcessJobRequest(openLibraryType, limit)));
+            .withJobRequest(new DatasetProcessJobRequest(split, limit)));
   }
 }

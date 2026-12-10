@@ -1,10 +1,14 @@
 package com.github.mangila.library.integration.jobrunr.rest;
 
-import com.github.mangila.library.integration.openlibrary.OpenLibraryType;
+import com.github.mangila.library.integration.huggingface.SplitType;
 import io.smallrye.common.annotation.RunOnVirtualThread;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.constraints.Max;
-import jakarta.ws.rs.*;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import org.jboss.resteasy.reactive.RestResponse;
 
@@ -17,35 +21,24 @@ public class JobRunrRestResource {
     this.jobRunrRestService = jobRunrRestService;
   }
 
-  @Path("/download/{type}")
+  @Path("/import/{split}")
   @Produces(MediaType.APPLICATION_JSON)
   @GET
   @RolesAllowed({"ADMIN"})
   @RunOnVirtualThread
-  public RestResponse<JobScheduledDto> scheduleFileDownload(
-      @PathParam("type") OpenLibraryType type) {
-    JobScheduledDto jobScheduledDto = jobRunrRestService.scheduleFileDownload(type);
+  public RestResponse<JobScheduledDto> scheduleDatasetImport(@PathParam("split") SplitType split) {
+    JobScheduledDto jobScheduledDto = jobRunrRestService.scheduleDatasetImport(split);
     return RestResponse.ok(jobScheduledDto);
   }
 
-  @Path("/import/{type}")
+  @Path("/process/{split}")
   @Produces(MediaType.APPLICATION_JSON)
   @GET
   @RolesAllowed({"ADMIN"})
   @RunOnVirtualThread
-  public RestResponse<JobScheduledDto> scheduleFileImport(@PathParam("type") OpenLibraryType type) {
-    JobScheduledDto jobScheduledDto = jobRunrRestService.scheduleFileImport(type);
-    return RestResponse.ok(jobScheduledDto);
-  }
-
-  @Path("/process/{type}")
-  @Produces(MediaType.APPLICATION_JSON)
-  @GET
-  @RolesAllowed({"ADMIN"})
-  @RunOnVirtualThread
-  public RestResponse<JobScheduledDto> scheduleStagingProcessing(
-      @PathParam("type") OpenLibraryType type, @QueryParam("limit") @Max(5000) int limit) {
-    JobScheduledDto jobScheduledDto = jobRunrRestService.scheduleStagingProcessing(type, limit);
+  public RestResponse<JobScheduledDto> scheduleDatasetProcess(
+      @PathParam("split") SplitType type, @QueryParam("limit") @Max(5000) int limit) {
+    JobScheduledDto jobScheduledDto = jobRunrRestService.scheduleDatasetProcess(type, limit);
     return RestResponse.ok(jobScheduledDto);
   }
 }

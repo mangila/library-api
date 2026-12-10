@@ -4,5 +4,5 @@ Content-Type: application/json
 Authorization: Bearer {{auth_token}}
 
 {
-  "id": "7f83fb04-e7bb-4a7a-8aef-3961e1705e12"
+  "id": "{{testId}}"
 }

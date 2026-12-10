@@ -26,18 +26,12 @@ public class AuthorMapper {
   public Author toDomain(AuthorEntity authorEntity) {
     final StringCollection books = new StringCollection(authorEntity.getBooks());
     final StringCollection works = new StringCollection(authorEntity.getWorks());
-    return new Author(
-        authorEntity.getId(),
-        authorEntity.getOpenLibraryKey(),
-        books,
-        works,
-        authorEntity.getOpenLibraryJson());
+    return new Author(authorEntity.getId(), books, works, authorEntity.getOpenLibraryJson());
   }
 
   public AuthorEntity toEntity(Author author) {
     final AuthorEntity entity = new AuthorEntity();
     entity.setId(author.id());
-    entity.setOpenLibraryKey(author.openLibraryKey());
     entity.setBooks(author.books().value());
     entity.setWorks(author.works().value());
     entity.setOpenLibraryJson(author.openLibraryJson());
@@ -47,31 +41,22 @@ public class AuthorMapper {
   public AuthorGraphqlDto toGraphqlDto(Author author) {
     final JsonObject jsonObject = jsonMapper.toJsonObject(author.openLibraryJson());
     return new AuthorGraphqlDto(
-        author.id(),
-        author.openLibraryKey(),
-        jsonObject,
-        author.books().value(),
-        author.works().value());
+        author.id(), jsonObject, author.books().value(), author.works().value());
   }
 
   public AuthorMcpDto toMcpDto(Author author) {
-    return new AuthorMcpDto(author.id().toString(), author.openLibraryKey());
+    return new AuthorMcpDto(author.id(), author.id());
   }
 
   public AuthorRestDto toRestDto(Author author) {
     return new AuthorRestDto(
-        author.id().toString(),
-        author.openLibraryKey(),
-        author.openLibraryJson(),
-        author.books().value(),
-        author.works().value());
+        author.id(), author.openLibraryJson(), author.books().value(), author.works().value());
   }
 
   public AuthorRpcDto toRpcDto(Author author) {
     final AuthorRpcDto.Builder builder =
         AuthorRpcDto.newBuilder()
-            .setId(author.id().toString())
-            .setOpenLibraryKey(author.openLibraryKey())
+            .setId(author.id())
             .setOpenLibraryJson(parseJson(author))
             .addAllBooks(author.books().value())
             .addAllWorks(author.works().value());

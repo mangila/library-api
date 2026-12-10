@@ -6,6 +6,6 @@ Authorization: Bearer {{auth_token}}
 {
   "query": "query($id: String!) { findAuthorById(id: $id) { id openLibraryJson } }",
   "variables": {
-    "id": "7f83fb04-e7bb-4a7a-8aef-3961e1705e12"
+    "id": "{{testId}}"
   }
 }

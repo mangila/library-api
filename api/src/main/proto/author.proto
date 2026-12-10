@@ -18,8 +18,7 @@ message FindByIdRequest {
 
 message AuthorRpcDto {
   string id = 1;
-  string open_library_key = 2;
-  google.protobuf.Struct open_library_json = 3;
-  repeated string books = 4;
-  repeated string works = 5;
+  google.protobuf.Struct open_library_json = 2;
+  repeated string books = 3;
+  repeated string works = 4;
 }
